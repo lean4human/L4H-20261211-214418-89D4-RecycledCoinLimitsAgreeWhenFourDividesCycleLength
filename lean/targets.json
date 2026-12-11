@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-214418-89D4-RecycledCoinLimitsAgreeWhenFourDividesCycleLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi_a=|\\downarrow\\downarrow\\rangle=(1,0,0,0)^{\\mathsf T}$ and $Q=\\operatorname{diag}(1,1,1,-1)$ in the ordered coin basis $(|\\downarrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\uparrow\\uparrow\\rangle)$. The walk with memory parameter $\\phi=0$ starts with coin state $\\psi_a$, and the walk with $\\phi=2$ starts with coin state $Q\\psi_a$. Both start at vertex zero, and $Q\\psi_a=\\psi_a$.\n\nFor every positive integer $d$ divisible by $4$, is the total variation distance between their limiting position distributions equal to zero?\n\n$$\n\\frac{1}{2}\\sum_{n=0}^{d-1}\n\\left|\\bar p(n,0;\\psi_a)-\\bar p(n,2;Q\\psi_a)\\right|=0.\n$$",
+          "title": "Do Krawec’s recycled-coin walks have the same limit on cycles of length divisible by four?",
+          "value": "The question asks whether divisibility of the cycle length by four forces the two limiting position distributions to coincide when both coins start down."
+        },
+        "zh": {
+          "statement": "在有序硬币基底 $(|\\downarrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\uparrow\\uparrow\\rangle)$ 中，令 $\\psi_a=|\\downarrow\\downarrow\\rangle=(1,0,0,0)^{\\mathsf T}$，$Q=\\operatorname{diag}(1,1,1,-1)$。记忆参数为 $\\phi=0$ 的游走取硬币初态 $\\psi_a$，记忆参数为 $\\phi=2$ 的游走取硬币初态 $Q\\psi_a$。两种游走均从顶点零出发，且 $Q\\psi_a=\\psi_a$。\n\n对每个被 $4$ 整除的正整数环长 $d$，这两组极限位置分布的总变差距离是否都等于零？\n\n$$\n\\frac{1}{2}\\sum_{n=0}^{d-1}\n\\left|\\bar p(n,0;\\psi_a)-\\bar p(n,2;Q\\psi_a)\\right|=0.\n$$",
+          "title": "四的倍数环长上 Krawec 的两种循环使用硬币的量子游走是否具有相同极限分布",
+          "value": "这个问题判定环长被四整除是否足以使两枚硬币均朝下时的两组极限位置分布重合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Walter O. Krawec"
+        ],
+        "locator": "Section Three, subsection B, pages twelve and thirteen, equation twenty-six, the paragraph on the initial state with both coins down, and figure two, panels a and b.",
+        "path": "README.md",
+        "prior_credit": "Walter O. Krawec reported the numerical equality for the initial state with both coins down and left its proof open. His first theorem proves the parameter symmetry that pairs zero with six and two with four for this initial state.",
+        "revision": "1744883766e20d82fd1b6a44e78a1acabe60dcee",
+        "sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4"
+      },
+      "state": "preparing",
+      "target_digest": "169fce22d65141cd953daf44f1197caa574acfe589b8492751c955b0157c0ce8"
+    }
+  }
 }
