@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The four-vertex cycle is included and zero is excluded by positivity.",
+      "clause": "cycle-length",
+      "conclusion": "The comparison of the limiting distributions must hold at every admissible length.",
+      "definitions": "The cycle length is a natural number and the vertices are its residue classes.",
+      "dependencies": "The cycle length is bound before the definitions of the state space and the walk.",
+      "hypotheses": "Positivity and divisibility by four are the two hypotheses on the length.",
+      "nonvacuity": "Every positive multiple of four is admissible, including four and twelve.",
+      "quantifiers": "The statement ranges over every positive integer cycle length divisible by four.",
+      "scope_and_credit": "Krawec gives the divisibility condition on page twelve and in the first two panels of figure two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordered basis distinguishes the two mixed coin states and the sign change acts only on the last basis vector.",
+      "clause": "initial-states-and-parameters",
+      "conclusion": "The first member of the comparison uses parameter zero and the second uses parameter two with the same localized coin state.",
+      "definitions": "The initial amplitude is one at vertex zero with both coins down and zero at all other position and coin pairs.",
+      "dependencies": "The shared initialization uses the localization preceding equation twelve, equation twenty and the matrix in theorem one.",
+      "hypotheses": "Both walks start at vertex zero. The diagonal matrix fixes the first ordered basis vector, so the initial amplitudes agree.",
+      "nonvacuity": "The supported coefficient is one, so this prescription defines a unit state for every admissible cycle.",
+      "quantifiers": "The two initial states and the two parameters are fixed for every admissible cycle and comparison vertex.",
+      "scope_and_credit": "Krawec selects the both-down state in equation twenty and uses the transformed state in the second term of equation twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positions use residue classes. The minus sign in the bottom right entry acts on the up input in the up output row.",
+      "clause": "position-space-and-coin-matrix",
+      "conclusion": "The first row contains cosine and sine. The second row contains sine and negative cosine.",
+      "definitions": "The state space uses complex amplitudes on cyclic positions and pairs of two-valued coin labels, with zero denoting down.",
+      "dependencies": "This clause supplies the matrix and coordinate space consumed by the one-step amplitude formula.",
+      "hypotheses": "The same ordered down and up basis is used for the matrix rows and columns and for both walks.",
+      "nonvacuity": "Every admissible cycle has a vertex zero and both coin labels occur in the ambient basis.",
+      "quantifiers": "For each admissible length the basis ranges over all residue classes, and the coin matrix is defined at every real angle.",
+      "scope_and_credit": "The cyclic position basis and the real coin matrix come from Krawec’s second section and equation three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A down move of minus one reads the successor residue. An up move of plus one reads the predecessor residue.",
+      "clause": "one-step-evolution",
+      "conclusion": "The coefficient of an output is the matrix-weighted sum over both old active labels at the corresponding predecessor.",
+      "definitions": "The second output label is the old first coin and selects the angle. The first output label is the shifted coin after swapping.",
+      "dependencies": "The update uses the matrix of equation three, the conditional angle of equation four and the operator order of equations five and six.",
+      "hypotheses": "The move depends on the post-flip active coin. Cyclic arithmetic is used before the two coin labels are exchanged.",
+      "nonvacuity": "Both predecessor rules act on the actual four-vertex cycle and both active coin labels are included in the calculation.",
+      "quantifiers": "The step acts on every input amplitude function and yields an amplitude at every residue and ordered output coin pair.",
+      "scope_and_credit": "Krawec’s coordinate update on pages five and six confirms the same coin-row order and signs after the swap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero iteration is the identity. The averaging clause starts with the first completed step.",
+      "clause": "position-probability",
+      "conclusion": "The position probability is the sum of the squared complex norms of the four amplitudes at the observed vertex.",
+      "definitions": "The state at time t is the t-fold iterate of the one-step operator applied to the localized initial amplitudes.",
+      "dependencies": "Equation seven uses the evolution of equation six and marginalizes over both coin indices.",
+      "hypotheses": "The definition is specialized to the fixed unit coin state at vertex zero in the target for both parameters.",
+      "nonvacuity": "The probability at time zero is one at vertex zero in this initial state and zero at the other vertices.",
+      "quantifiers": "The probability is defined at every cyclic vertex and natural time, with a sum over all four pairs of coin labels.",
+      "scope_and_credit": "This is Krawec’s position measurement from equation seven, specialized to the source comparison state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon one the average is the first-step probability. The zero-horizon value is immaterial to the limit at infinity.",
+      "clause": "cesaro-time-average",
+      "conclusion": "The limiting distribution in the source is the limit of these real time averages at each vertex.",
+      "definitions": "The range sum uses t plus one, giving the probabilities at times one through the horizon, divided by that horizon.",
+      "dependencies": "Krawec defines these averages and states convergence at equation eight. The finite spectral expression through equation nineteen supports that reading.",
+      "hypotheses": "The time limit is taken at fixed length, vertex and parameter for each of the two prescribed walks.",
+      "nonvacuity": "The averaging sequence has an unbounded set of positive horizons at every admissible length.",
+      "quantifiers": "For each parameter and each vertex, the time horizon ranges over natural numbers tending to infinity.",
+      "scope_and_credit": "Equation eight fixes the order of averaging and taking the limit for the limiting distributions in equation twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the zero residue and the four-vertex cycle. Distinct vertices may have different common limits.",
+      "clause": "zero-total-variation",
+      "conclusion": "Each absolute difference is nonnegative. The sum has value zero exactly when every difference is zero, yielding a common limit at each vertex.",
+      "definitions": "The distance is half the finite sum of the absolute differences of the limiting probabilities at corresponding vertices.",
+      "dependencies": "The reading uses the existence of the Cesàro limits stated with equation eight and finiteness of the cyclic state space.",
+      "hypotheses": "The shared unit initial state, parameters zero and two, positive length and divisibility by four remain in force.",
+      "nonvacuity": "The finite sum covers all d vertices and contains at least four terms. The initial state and parameters are concretely specified.",
+      "quantifiers": "For every admissible length and every vertex the same real limit must work for both parameter choices at that vertex.",
+      "scope_and_credit": "Krawec states the zero-distance observation after equation twenty-six and leaves its proof open. Theorem one pairs zero with six and two with four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "903937af15839b2ebca0a625177644fd7a1b236fc76b21275ae9f5bcfd6bc77c",
+  "repository": "lean4human/L4H-20261211-214418-89D4-RecycledCoinLimitsAgreeWhenFourDividesCycleLength",
+  "reviewer_operation": "site-review-gzQJ1BVegvlwJAZ04Cfw7YkPjhB4G3AF4_aRhS0Siks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numerical equality stated after equation twenty-six and repeated in figure two gives the positive proposition under review. The subsequent paragraph explicitly leaves its proof open. The excerpts account for the full quantifier on the cycle length, the fixed parameters and starting states, the cyclic update, both probability definitions and the pointwise equality encoded as zero total variation. The source asserts convergence and gives a finite spectral expression for the limits. This makes the common-limit formulation equivalent to the stated zero-distance comparison. The uniformity conjecture later on the same page concerns nonexceptional parameters and a prescribed uniform value.",
+  "source_digest": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4",
+  "target_id": "proposition"
+}

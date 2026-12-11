@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$ divisible by $4$, is the total variation distance between their limiting position distributions equal to zero?",
+      "id": "cycle-length",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\psi_a=|\\downarrow\\downarrow\\rangle=(1,0,0,0)^{\\mathsf T}$ and $Q=\\operatorname{diag}(1,1,1,-1)$ in the ordered coin basis $(|\\downarrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\uparrow\\uparrow\\rangle)$. The walk with memory parameter $\\phi=0$ starts with coin state $\\psi_a$, and the walk with $\\phi=2$ starts with coin state $Q\\psi_a$. Both start at vertex zero, and $Q\\psi_a=\\psi_a$.",
+      "id": "initial-states-and-parameters",
+      "lean_fragment": "        ∑ b : Fin 2, (coin θ c.1 b : ℂ) * ψ predecessor (c.2, b)\n    let initial : ZMod d → Fin 2 × Fin 2 → ℂ := fun n c =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The position space has basis indexed by $\\mathbb{Z}/d\\mathbb{Z}$. In the coin basis $(|\\downarrow\\rangle,|\\uparrow\\rangle)$, let\n\n$$\nC(\\theta)=\n\\begin{pmatrix}\n\\cos\\theta & \\sin\\theta\\\\\n\\sin\\theta & -\\cos\\theta\n\\end{pmatrix}.\n$$",
+      "id": "position-space-and-coin-matrix",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d → 4 ∣ d →\n    let coin : ℝ → Matrix (Fin 2) (Fin 2) ℝ := fun θ =>\n      !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each step applies the following three operations in order. First apply $C(\\pi/4)$ to the second coin when the first coin is down, and $C(\\pi(1+\\phi)/4)$ when the first coin is up. Next shift the position by $-1$ if the resulting second coin is down, and by $+1$ if it is up, with arithmetic modulo $d$. Finally swap the two coins. Denote the resulting step operator by $U_\\phi$.",
+      "id": "one-step-evolution",
+      "lean_fragment": "      !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n    let step : ℝ → (ZMod d → Fin 2 × Fin 2 → ℂ) → ZMod d → Fin 2 × Fin 2 → ℂ :=\n      fun φ ψ n c =>\n        let θ := if c.2 = 0 then Real.pi / 4 else Real.pi * (1 + φ) / 4\n        let predecessor := n + (if c.1 = 0 then 1 else -1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For coin state $\\psi$ at vertex zero, the position probability at vertex $n$ after $t$ steps and its limiting time average are\n\n$$\n\\begin{aligned}\np(n,t,\\phi;\\psi)\n  &= \\sum_{c_1,c_2\\in\\{\\downarrow,\\uparrow\\}}\n  \\left|\\bigl(U_\\phi^t(|0\\rangle\\otimes\\psi)\\bigr)_{n,c_1,c_2}\\right|^2,\\\\",
+      "id": "position-probability",
+      "lean_fragment": "      if n = 0 ∧ c = (0, 0) then 1 else 0\n    let probability : ℝ → ZMod d → ℕ → ℝ := fun φ n t =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bar p(n,\\phi;\\psi)\n  &= \\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p(n,t,\\phi;\\psi).\n\\end{aligned}\n$$",
+      "id": "cesaro-time-average",
+      "lean_fragment": "      ∑ c : Fin 2 × Fin 2, Complex.normSq (((step φ)^[t]) initial n c)\n    let average : ℝ → ZMod d → ℕ → ℝ := fun φ n T =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$ divisible by $4$, is the total variation distance between their limiting position distributions equal to zero?\n\n$$\n\\frac{1}{2}\\sum_{n=0}^{d-1}\n\\left|\\bar p(n,0;\\psi_a)-\\bar p(n,2;Q\\psi_a)\\right|=0.\n$$",
+      "id": "zero-total-variation",
+      "lean_fragment": "      (∑ t ∈ Finset.range T, probability φ n (t + 1)) / (T : ℝ)\n    ∀ n : ZMod d, ∃ limit : ℝ,\n      Filter.Tendsto (average 0 n) Filter.atTop (nhds limit) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1744883766e20d82fd1b6a44e78a1acabe60dcee",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a common limit at each vertex for the two real sequences of time-averaged position probabilities on every positive cycle of length divisible by four. The resulting equality at every vertex is equivalent to zero total variation distance.",
+      "credit": "Walter O. Krawec reported the observation in the first arXiv version of his paper and explicitly left its proof open. His first theorem proves the symmetry pairing memory parameters zero and six and pairing two and four for this initial state.",
+      "motivation": "The cycle length, the starting coin state and the memory parameter can all affect the long-run time-averaged position distribution. Krawec observed that the two specified parameter choices give identical limiting distributions for cycle lengths divisible by four when both coins start down.",
+      "statement": "Let $\\psi_a=|\\downarrow\\downarrow\\rangle=(1,0,0,0)^{\\mathsf T}$ and $Q=\\operatorname{diag}(1,1,1,-1)$ in the ordered coin basis $(|\\downarrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\uparrow\\uparrow\\rangle)$. The walk with memory parameter $\\phi=0$ starts with coin state $\\psi_a$, and the walk with $\\phi=2$ starts with coin state $Q\\psi_a$. Both start at vertex zero, and $Q\\psi_a=\\psi_a$.\n\nFor every positive integer $d$ divisible by $4$, is the total variation distance between their limiting position distributions equal to zero?\n\n$$\n\\frac{1}{2}\\sum_{n=0}^{d-1}\n\\left|\\bar p(n,0;\\psi_a)-\\bar p(n,2;Q\\psi_a)\\right|=0.\n$$",
+      "title": "Do Krawec’s recycled-coin walks have the same limit on cycles of length divisible by four?"
+    },
+    "zh": {
+      "contribution": "目标要求在每个正的四倍数环长上，对每个顶点比较两组位置概率的时间平均，并判定两列实数是否趋向同一个值。逐点极限相等对应总变差距离为零。",
+      "credit": "Walter O. Krawec 在论文首版预印本中报告这一观察，并明确将其证明留待后续研究。原文定理一证明了该初态下零与六以及二与四分别配对的参数对称性。",
+      "motivation": "环长、硬币初态和记忆参数均可影响位置概率的时间平均极限。Krawec 数值观察到，两枚硬币均朝下且环长被四整除时，记忆参数取零和取二所得的极限位置分布重合。",
+      "statement": "在有序硬币基底 $(|\\downarrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\uparrow\\uparrow\\rangle)$ 中，令 $\\psi_a=|\\downarrow\\downarrow\\rangle=(1,0,0,0)^{\\mathsf T}$，$Q=\\operatorname{diag}(1,1,1,-1)$。记忆参数为 $\\phi=0$ 的游走取硬币初态 $\\psi_a$，记忆参数为 $\\phi=2$ 的游走取硬币初态 $Q\\psi_a$。两种游走均从顶点零出发，且 $Q\\psi_a=\\psi_a$。\n\n对每个被 $4$ 整除的正整数环长 $d$，这两组极限位置分布的总变差距离是否都等于零？\n\n$$\n\\frac{1}{2}\\sum_{n=0}^{d-1}\n\\left|\\bar p(n,0;\\psi_a)-\\bar p(n,2;Q\\psi_a)\\right|=0.\n$$",
+      "title": "四的倍数环长上 Krawec 的两种循环使用硬币的量子游走是否具有相同极限分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-214418-89D4-RecycledCoinLimitsAgreeWhenFourDividesCycleLength",
+  "review_scope": {
+    "boundary_cases": "The first admissible cycle length is four, where all four vertices are included. The limit only depends on positive horizons, and the state at vertex zero is included in the comparison.",
+    "correspondence": {
+      "conclusion": "At each vertex the two real sequences of time-averaged position probabilities converge to a shared real value. The original question asks whether their limiting probability vectors have zero total variation distance.",
+      "correspondence": "The difference of the limiting probabilities vanishes at every vertex exactly when the sum of their absolute differences is zero. Both time averages use the first step through the horizon as in the source.",
+      "definitions": "The cyclic position space, the conditional two-coin update and the position marginal come from equations three through seven. Equation eight defines the limiting time average.",
+      "hypotheses": "The length is a positive multiple of four. Both walks start at vertex zero, the memory parameters are zero and two, and the diagonal transformation fixes the both-down initial coin vector.",
+      "reviewer": "site-review-gzQJ1BVegvlwJAZ04Cfw7YkPjhB4G3AF4_aRhS0Siks",
+      "scope": "This covers the zero-distance subquestion explicitly left open by Krawec. The symmetry of theorem one provides two existing parameter pairings. The other coin states and residue classes in figure two belong to separate observations.",
+      "source_statement": "Krawec’s first arXiv version, section three, subsection B, gives the comparison in equation twenty-six on page twelve. The following text and figure two report zero distance for the both-down initial state when the cycle length is divisible by four."
+    },
+    "dependencies": "The frozen Lean proposition imports Mathlib. Source correspondence uses the step and probability definitions, convergence of the finite walk’s time averages and the finite sum characterization of zero total variation.",
+    "domains": "Cycle lengths and time horizons use natural numbers. Vertices use cyclic residues, the two coins use ordered pairs of two-valued labels, amplitudes are complex and probabilities are real.",
+    "nonvacuity": "Every positive multiple of four supplies an admissible length. The origin and the both-down coin pair select a unit basis vector at each such length.",
+    "preparer": "site-publication-1744883766e20d82fd1b6a44e78a1acabe60dcee",
+    "reviewer": "site-review-gzQJ1BVegvlwJAZ04Cfw7YkPjhB4G3AF4_aRhS0Siks",
+    "source_sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4",
+    "target_digest": "169fce22d65141cd953daf44f1197caa574acfe589b8492751c955b0157c0ce8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Walter O. Krawec"
+    ],
+    "locator": "Section Three, subsection B, pages twelve and thirteen, equation twenty-six, the paragraph on the initial state with both coins down, and figure two, panels a and b.",
+    "path": "README.md",
+    "prior_credit": "Walter O. Krawec reported the numerical equality for the initial state with both coins down and left its proof open. His first theorem proves the parameter symmetry that pairs zero with six and two with four for this initial state.",
+    "revision": "1744883766e20d82fd1b6a44e78a1acabe60dcee",
+    "sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4"
+  },
+  "source_digest": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4",
+  "sources": {
+    "README.md": {
+      "sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology Matrix\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d → 4 ∣ d →\n    let coin : ℝ → Matrix (Fin 2) (Fin 2) ℝ := fun θ =>\n      !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n    let step : ℝ → (ZMod d → Fin 2 × Fin 2 → ℂ) → ZMod d → Fin 2 × Fin 2 → ℂ :=\n      fun φ ψ n c =>\n        let θ := if c.2 = 0 then Real.pi / 4 else Real.pi * (1 + φ) / 4\n        let predecessor := n + (if c.1 = 0 then 1 else -1)\n        ∑ b : Fin 2, (coin θ c.1 b : ℂ) * ψ predecessor (c.2, b)\n    let initial : ZMod d → Fin 2 × Fin 2 → ℂ := fun n c =>\n      if n = 0 ∧ c = (0, 0) then 1 else 0\n    let probability : ℝ → ZMod d → ℕ → ℝ := fun φ n t =>\n      ∑ c : Fin 2 × Fin 2, Complex.normSq (((step φ)^[t]) initial n c)\n    let average : ℝ → ZMod d → ℕ → ℝ := fun φ n T =>\n      (∑ t ∈ Finset.range T, probability φ n (t + 1)) / (T : ℝ)\n    ∀ n : ZMod d, ∃ limit : ℝ,\n      Filter.Tendsto (average 0 n) Filter.atTop (nhds limit) ∧\n      Filter.Tendsto (average 2 n) Filter.atTop (nhds limit)\n",
+    "state": "preparing",
+    "target_digest": "169fce22d65141cd953daf44f1197caa574acfe589b8492751c955b0157c0ce8"
+  },
+  "target_id": "proposition"
+}

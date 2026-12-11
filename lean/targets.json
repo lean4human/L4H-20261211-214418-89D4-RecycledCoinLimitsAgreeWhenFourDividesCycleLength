@@ -24,6 +24,30 @@
           "value": "这个问题判定环长被四整除是否足以使两枚硬币均朝下时的两组极限位置分布重合。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible cycle length is four, where all four vertices are included. The limit only depends on positive horizons, and the state at vertex zero is included in the comparison.",
+        "correspondence": {
+          "conclusion": "At each vertex the two real sequences of time-averaged position probabilities converge to a shared real value. The original question asks whether their limiting probability vectors have zero total variation distance.",
+          "correspondence": "The difference of the limiting probabilities vanishes at every vertex exactly when the sum of their absolute differences is zero. Both time averages use the first step through the horizon as in the source.",
+          "definitions": "The cyclic position space, the conditional two-coin update and the position marginal come from equations three through seven. Equation eight defines the limiting time average.",
+          "hypotheses": "The length is a positive multiple of four. Both walks start at vertex zero, the memory parameters are zero and two, and the diagonal transformation fixes the both-down initial coin vector.",
+          "reviewer": "site-review-gzQJ1BVegvlwJAZ04Cfw7YkPjhB4G3AF4_aRhS0Siks",
+          "scope": "This covers the zero-distance subquestion explicitly left open by Krawec. The symmetry of theorem one provides two existing parameter pairings. The other coin states and residue classes in figure two belong to separate observations.",
+          "source_statement": "Krawec’s first arXiv version, section three, subsection B, gives the comparison in equation twenty-six on page twelve. The following text and figure two report zero distance for the both-down initial state when the cycle length is divisible by four."
+        },
+        "dependencies": "The frozen Lean proposition imports Mathlib. Source correspondence uses the step and probability definitions, convergence of the finite walk’s time averages and the finite sum characterization of zero total variation.",
+        "domains": "Cycle lengths and time horizons use natural numbers. Vertices use cyclic residues, the two coins use ordered pairs of two-valued labels, amplitudes are complex and probabilities are real.",
+        "evidence": {
+          "audit_sha256": "498b72ecd19a785125c9ebebe865a5b32d998e8a85f6862c804eb51207904bb3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "903937af15839b2ebca0a625177644fd7a1b236fc76b21275ae9f5bcfd6bc77c"
+        },
+        "nonvacuity": "Every positive multiple of four supplies an admissible length. The origin and the both-down coin pair select a unit basis vector at each such length.",
+        "preparer": "site-publication-1744883766e20d82fd1b6a44e78a1acabe60dcee",
+        "reviewer": "site-review-gzQJ1BVegvlwJAZ04Cfw7YkPjhB4G3AF4_aRhS0Siks",
+        "source_sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4",
+        "target_digest": "169fce22d65141cd953daf44f1197caa574acfe589b8492751c955b0157c0ce8"
+      },
       "source": {
         "authors": [
           "Walter O. Krawec"
@@ -34,7 +58,7 @@
         "revision": "1744883766e20d82fd1b6a44e78a1acabe60dcee",
         "sha256": "2bd9bbdf32e9f659e46e8f22fc3a89e7a07ec14098f9a339898bd4e13da3c3a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "169fce22d65141cd953daf44f1197caa574acfe589b8492751c955b0157c0ce8"
     }
   }
